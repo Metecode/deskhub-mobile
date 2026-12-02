@@ -7,6 +7,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AlertStore } from './alerts.js';
 import { App } from './App.js';
+import { BatteryStore, getBattery } from './battery.js';
 import { bulletinIsToday, dayOf } from './bulletin.js';
 import { BurnInStore } from './burnIn.js';
 import { ErrorBoundary } from './components/ErrorNote.js';
@@ -56,6 +57,8 @@ const burnIn = new BurnInStore();
 const tabOrder = new TabOrderStore();
 const link = new LinkStore((id) => connection.ping(id));
 connection.onPong = link.pong;
+const battery = new BatteryStore(getBattery());
+void battery.start();
 
 const darkReasons = () => {
   const { asleep, layout } = connection.getState();
@@ -182,6 +185,7 @@ createRoot(document.getElementById('root')!).render(
         info={info}
         burnIn={burnIn}
         link={link}
+        battery={battery}
         tabOrder={tabOrder}
         speech={speech}
         morning={morning}

@@ -3,6 +3,7 @@ import { useCallback, useState, useSyncExternalStore, type CSSProperties, type R
 import { calendarBadge } from './agenda.js';
 import { hasBulletin, readingOf } from './bulletin.js';
 import type { AlertStore } from './alerts.js';
+import type { BatteryStore } from './battery.js';
 import styles from './App.module.css';
 import type { BurnInStore } from './burnIn.js';
 import { DarkLayer } from './components/DarkLayer.js';
@@ -65,6 +66,7 @@ export interface Stores {
   info: InfoRoute;
   burnIn: BurnInStore;
   link: LinkStore;
+  battery: BatteryStore;
   tabOrder: TabOrderStore;
   speech: SpeechStore;
   morning: MorningStore;
@@ -80,13 +82,14 @@ const Show = ({ render }: { render: () => ReactNode }) => render();
 
 export function App(stores: Stores) {
   const { connection, weather, alerts, timer, dark, speedTest, launches, sound, wakeLock, offline, errors, info } = stores;
-  const { burnIn, calm, link, tabOrder, speech, morning } = stores;
+  const { burnIn, calm, link, battery, tabOrder, speech, morning } = stores;
   const state = useSyncExternalStore(connection.subscribe, connection.getState);
   const forecast = useSyncExternalStore(weather.subscribe, weather.getState);
   const alert = useSyncExternalStore(alerts.subscribe, alerts.getState);
   const timerState = useSyncExternalStore(timer.subscribe, timer.getState);
   const darkStyle = useSyncExternalStore(dark.subscribe, dark.getState);
   const linkState = useSyncExternalStore(link.subscribe, link.getState);
+  const batteryState = useSyncExternalStore(battery.subscribe, battery.getState);
   const error = useSyncExternalStore(errors.subscribe, errors.getState);
   const order = useSyncExternalStore(tabOrder.subscribe, tabOrder.getState);
   const morningState = useSyncExternalStore(morning.subscribe, morning.getState);
@@ -111,6 +114,7 @@ export function App(stores: Stores) {
     <InfoPage
       state={state}
       link={linkState}
+      battery={batteryState}
       wakeLock={wakeLock}
       offline={offline}
       errors={errors}
@@ -248,6 +252,7 @@ export function App(stores: Stores) {
         onAlertAction={alertAction}
         timer={timerState}
         link={linkState}
+        battery={batteryState}
         now={now}
         onWeather={openable('weather')}
         onCalendar={openable('calendar')}

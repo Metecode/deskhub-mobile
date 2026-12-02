@@ -113,6 +113,11 @@
   margin-top: auto;
 }
 
+.linkIcons {
+  display: flex;
+  gap: calc(10 * var(--u));
+}
+
 .weather:active:not(:disabled),
 .next:active,
 .timer:active:not(:disabled),
@@ -269,6 +274,10 @@
   position: absolute;
   right: calc(20 * var(--u));
   bottom: calc(14 * var(--u));
+  /* The battery above the connection, so that it is no wider than before. */
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  align-items: flex-end;
   justify-content: flex-end;
   margin: 0;
 }

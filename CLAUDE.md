@@ -65,7 +65,9 @@ Phase 6, branch `phase-6` (from `main`), asked for by the user:
   reminder card, measurements), docs: see the plan's steps
 - [x] Verified with the mock and with the real Codex and sheet
 - [x] Verified on the phone (by the user): the bulletin and reading aloud ("Dinle" after the fix for bold headings)
-- [ ] Still to see on the phone: Günaydın the next morning, the reminder's keyboard on Monday, the bulletin from the personal account
+- [x] The phone's battery next to the connection's icon and in the diagnostics (`battery.ts`, asked for by the user)
+- [ ] Still to see on the phone: Günaydın the next morning, the reminder's keyboard on Monday, the bulletin from the personal account,
+  the battery
 - [ ] Pull request into `main` (the user opens and merges it)
 
 Phases 0 to 5 are in `main`, tag `v0.3.0`. Phase 5, branch `phase-5` (from `main`):
