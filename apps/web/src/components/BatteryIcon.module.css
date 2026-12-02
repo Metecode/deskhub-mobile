@@ -1,0 +1,46 @@
+.battery {
+  display: flex;
+  flex: none;
+  gap: calc(4 * var(--u));
+  align-items: center;
+  color: var(--dim);
+}
+
+.battery[data-look='charging'] {
+  color: var(--good);
+}
+
+.battery[data-look='low'] {
+  color: var(--bad);
+}
+
+.icon {
+  flex: none;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+}
+
+.body {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.fill {
+  fill: currentColor;
+}
+
+/* Dark inside with a coloured edge: it shows on the fill and on the empty part alike. */
+.bolt {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.percent {
+  font-size: calc(15 * var(--u));
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

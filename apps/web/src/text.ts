@@ -79,6 +79,11 @@ export const T = {
     open: (state: string) => `${state}. Tanılamayı aç`,
   },
 
+  battery: {
+    label: 'Pil',
+    level: (percent: number, charging: boolean) => `%${percent}${charging ? ', şarj oluyor' : ''}`,
+  },
+
   status: {
     badOrigin: 'Bu adres bridge listesinde yok, CLIENT_ORIGINS ayarına ekle',
     connecting: 'PC’deki bridge’e bağlanılıyor',

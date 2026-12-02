@@ -35,6 +35,9 @@ the panel and the dock are dimmed. The timer's end goes dark after 10 minutes.
 strength: three green arcs, two orange ones, one red one, crossed out without a connection. A crossed-out PC
 next to it: the bridge is there, the companion isn't.
 
+**The phone's battery** is shown next to it, where the browser tells it (Chrome on Android does): green with a
+bolt while charging, red at 20% or less. The diagnostics have it too.
+
 **Updates.** After `pnpm build` the running bridge serves the new build, and phones load it by
 themselves: once nobody has touched them for a minute, and neither while there is an alert nor while a timer
 runs or has ended. Such a reload leaves fullscreen until the next tap, unless the app was opened from

@@ -1,5 +1,6 @@
 // Diagnostics. Opened with the status icons, or with /#info.
 import { useSyncExternalStore, type ReactNode } from 'react';
+import { isLow, type BatteryState } from '../battery.js';
 import { isOnline, type BridgeState } from '../connection.js';
 import { browserName, type ErrorStore } from '../diagnostics.js';
 import type { OfflineState, OfflineStore } from '../offline.js';
@@ -56,6 +57,7 @@ function offlineText(state: OfflineState): [string, Mark] {
 interface InfoPageProps {
   state: BridgeState;
   link: LinkState;
+  battery: BatteryState | null;
   wakeLock: WakeLockStore;
   offline: OfflineStore;
   errors: ErrorStore;
@@ -77,7 +79,7 @@ function voiceText(voice: SpeechState): [string, Mark] {
   ];
 }
 
-export function InfoPage({ state, link, wakeLock, offline, errors, speech, now, onTabs, onClose }: InfoPageProps) {
+export function InfoPage({ state, link, battery, wakeLock, offline, errors, speech, now, onTabs, onClose }: InfoPageProps) {
   const [speechText, speechMark] = voiceText(useSyncExternalStore(speech.subscribe, speech.getState));
   const lock = useSyncExternalStore(wakeLock.subscribe, wakeLock.getState);
   const error = useSyncExternalStore(errors.subscribe, errors.getState);
@@ -127,6 +129,9 @@ export function InfoPage({ state, link, wakeLock, offline, errors, speech, now, 
         </Row>
         <Row label={T.info.pc} mark={online ? 'good' : undefined}>
           {online ? T.info.online : T.info.offline}
+        </Row>
+        <Row label={T.battery.label} mark={battery ? (isLow(battery) ? 'bad' : 'good') : 'bad'}>
+          {battery ? T.battery.level(battery.percent, battery.charging) : T.info.unavailable}
         </Row>
         <Row label={T.speech.voice} mark={speechMark}>
           {speechText}
